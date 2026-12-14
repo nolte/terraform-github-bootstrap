@@ -22,6 +22,10 @@ resource "github_repository" "managed" {
 
   auto_init = each.value.auto_init
 
+  # Native GitHub auto-merge ("Enable auto-merge" on a PR). Probot Settings
+  # does not declare this field, so Terraform owns it.
+  allow_auto_merge = each.value.allow_auto_merge
+
   # Per-repo settings (merge strategies, labels, branch lists, homepage URL,
   # topics) remain owned by Probot Settings via
   # `_extends: nolte/gh-plumbing:.github/commons-settings.yml` and each repo's
@@ -36,7 +40,6 @@ resource "github_repository" "managed" {
       allow_merge_commit,
       allow_rebase_merge,
       delete_branch_on_merge,
-      allow_auto_merge,
       squash_merge_commit_title,
       squash_merge_commit_message,
       # `.github/settings.yml` (Probot) is the leading system for these.

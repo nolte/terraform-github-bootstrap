@@ -48,6 +48,10 @@ variable "repositories" {
     has_wiki     = optional(bool, false)
     auto_init    = optional(bool, false)
 
+    # Native GitHub auto-merge. Terraform-owned (Probot does not set it);
+    # on by default for every managed repository.
+    allow_auto_merge = optional(bool, true)
+
     # Provision DOCKERHUB_USERNAME (variable) + DOCKERHUB_TOKEN (secret) so CI
     # pulls from Docker Hub authenticated. Needs var.dockerhub_username/token.
     dockerhub_pull_credentials = optional(bool, false)
