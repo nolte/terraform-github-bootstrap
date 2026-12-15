@@ -19,7 +19,7 @@ It's a deliberate complement to [`nolte/gh-plumbing`](https://github.com/nolte/g
 | Per-repo settings, labels, merge strategy, classic branch protection | [`gh-plumbing`](https://github.com/nolte/gh-plumbing) (Probot Settings App via `_extends`) |
 | Reusable workflows, Boring-Cyborg / Stale / Release-Drafter commons, Renovate preset | [`gh-plumbing`](https://github.com/nolte/gh-plumbing) |
 
-To keep both systems from fighting, the `github_repository` resource here `ignore_changes` on every field Probot owns (merge strategies, `delete_branch_on_merge`, automerge).
+To keep both systems from fighting, the `github_repository` resource here `ignore_changes` on every field Probot owns (merge strategies, `delete_branch_on_merge`). Native `allow_auto_merge` is the exception: Probot doesn't declare it, so Terraform owns it per repository (default `true`).
 
 ## Getting started
 
