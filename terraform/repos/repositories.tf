@@ -23,14 +23,16 @@ resource "github_repository" "managed" {
   auto_init = each.value.auto_init
 
   # Native GitHub auto-merge ("Enable auto-merge" on a PR). Probot Settings
-  # does not declare this field, so Terraform owns it.
-  allow_auto_merge = each.value.allow_auto_merge
+  # does not declare this field, so Terraform owns it. Archived repositories
+  # are read-only on GitHub, so the field is left unmanaged (null) for them.
+  allow_auto_merge = each.value.archived ? null : each.value.allow_auto_merge
 
   # Per-repo settings (merge strategies, labels, branch lists, homepage URL,
   # topics) remain owned by Probot Settings via
   # `_extends: nolte/gh-plumbing:.github/commons-settings.yml` and each repo's
   # `.github/settings.yml`. We deliberately do NOT let Terraform reconcile
-  # allow_*_merge, delete_branch_on_merge, labels, homepage_url, or topics so
+  # allow_{squash,merge_commit,rebase}_merge, delete_branch_on_merge, labels,
+  # homepage_url, or topics so
   # the two systems do not fight over the same fields.
 
   lifecycle {

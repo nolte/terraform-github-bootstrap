@@ -32,7 +32,8 @@ variable "repositories" {
     owned by nolte/gh-plumbing via the Probot Settings App's `_extends`. The
     keys exposed here intentionally stay slim and only cover what the GitHub
     Terraform provider does better than Probot — repository inventory itself
-    plus modern repository rulesets.
+    plus modern repository rulesets — and fields Probot does not declare, such
+    as native auto-merge (`allow_auto_merge`).
   EOT
 
   type = map(object({
@@ -49,7 +50,9 @@ variable "repositories" {
     auto_init    = optional(bool, false)
 
     # Native GitHub auto-merge. Terraform-owned (Probot does not set it);
-    # on by default for every managed repository.
+    # on by default for every managed repository. Ignored for archived repos.
+    # Set to false for a private repo on a GitHub Free plan, where auto-merge
+    # is unavailable and `true` would never converge.
     allow_auto_merge = optional(bool, true)
 
     # Provision DOCKERHUB_USERNAME (variable) + DOCKERHUB_TOKEN (secret) so CI
