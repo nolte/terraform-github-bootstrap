@@ -27,7 +27,11 @@
 # Per-session prerequisites:
 #   - gh CLI authenticated as the account that owns var.consumer_repositories
 #   - gopass unlocked
-set -euo pipefail
+#
+# This file is meant to be *sourced*, so it deliberately does NOT `set -euo
+# pipefail`: those options would persist in the caller's interactive shell and
+# turn the next failing command into a shell exit. Every failure path below is
+# handled explicitly with `return 1 2>/dev/null || exit 1` instead.
 
 # gopass store path. Override via PORTFOLIO_APP_GOPASS_PATH if the App lives
 # under a different prefix; the default matches the nolte-managed gopass tree.
@@ -43,15 +47,27 @@ if ! command -v gh >/dev/null 2>&1; then
   return 1 2>/dev/null || exit 1
 fi
 
-TF_VAR_app_id="$(gopass show -o "${GOPASS_PATH}/appid")"
-TF_VAR_app_slug="$(gopass show -o "${GOPASS_PATH}/slug")"
+if ! TF_VAR_app_id="$(gopass show -o "${GOPASS_PATH}/appid")" || [ -z "${TF_VAR_app_id}" ]; then
+  echo "error: could not read ${GOPASS_PATH}/appid from gopass" >&2
+  return 1 2>/dev/null || exit 1
+fi
+if ! TF_VAR_app_slug="$(gopass show -o "${GOPASS_PATH}/slug")" || [ -z "${TF_VAR_app_slug}" ]; then
+  echo "error: could not read ${GOPASS_PATH}/slug from gopass" >&2
+  return 1 2>/dev/null || exit 1
+fi
 # `-n` (no-parsing) preserves the full multi-line PEM body; `-o` (oneline)
 # would silently truncate the key to its `-----BEGIN ...-----` header line.
-TF_VAR_app_private_key="$(gopass show -n "${GOPASS_PATH}/private_key")"
+if ! TF_VAR_app_private_key="$(gopass show -n "${GOPASS_PATH}/private_key")" || [ -z "${TF_VAR_app_private_key}" ]; then
+  echo "error: could not read ${GOPASS_PATH}/private_key from gopass" >&2
+  return 1 2>/dev/null || exit 1
+fi
 # Same App ID under the variable name the terraform/repos root module uses
 # for ruleset bypass actors (var.portfolio_app_id).
 TF_VAR_portfolio_app_id="${TF_VAR_app_id}"
-GITHUB_TOKEN="$(gh auth token)"
+if ! GITHUB_TOKEN="$(gh auth token)" || [ -z "${GITHUB_TOKEN}" ]; then
+  echo "error: gh auth token failed; run 'gh auth login' first" >&2
+  return 1 2>/dev/null || exit 1
+fi
 
 export TF_VAR_app_id TF_VAR_app_slug TF_VAR_app_private_key TF_VAR_portfolio_app_id GITHUB_TOKEN
 
