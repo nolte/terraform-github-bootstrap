@@ -1,2 +1,2 @@
 ---
-_extends: nolte/gh-plumbing:.github/commons-release-drafter.yml
+_extends: nolte/gh-plumbing:.github/commons-release-drafter-v8.yml
