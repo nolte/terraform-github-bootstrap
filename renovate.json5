@@ -3,4 +3,36 @@
   extends: [
     "github>nolte/gh-plumbing//renovate-configs/common#v1.1.26",
   ],
+  // One PR per concern instead of one per dependency. Renovate still splits
+  // major from non-major updates inside a group (separateMajorMinor), so a
+  // breaking bump never rides along with patch/minor updates.
+  packageRules: [
+    {
+      description: "All GitHub Actions used by the workflows",
+      matchManagers: ["github-actions"],
+      groupName: "github-actions",
+    },
+    {
+      description: "All pre-commit hooks",
+      matchManagers: ["pre-commit"],
+      groupName: "pre-commit hooks",
+    },
+    {
+      description: "Tool versions pinned in .tool-versions",
+      matchManagers: ["asdf"],
+      groupName: "tool versions",
+    },
+    {
+      description: "Terraform providers and lock files across all root modules",
+      matchManagers: ["terraform"],
+      groupName: "terraform",
+    },
+    {
+      // Must stay last: the pin lives in workflows (github-actions) and in
+      // this file (renovate-config) and has to move in a single PR.
+      description: "Keep every nolte/gh-plumbing pin in one PR",
+      matchPackageNames: ["nolte/gh-plumbing"],
+      groupName: "gh-plumbing",
+    },
+  ],
 }
