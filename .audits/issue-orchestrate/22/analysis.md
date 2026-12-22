@@ -91,3 +91,15 @@ none
 |---|---|---|---|---|
 
 ## Dispatch log
+2026-12-22 P1 dispatched to nolte-shared:cicd-pipeline-design — `.vale-version` added, inline install replaced by the digest-pinned action; hypothesis confirmed, not refuted. Asset hash re-measured (`sha256sum` of the downloaded archive = committed value); the action's `setup-vale.sh` at f4f1d99 run locally against the file: `result=installed`, `vale-version=3.15.2`.
+2026-12-22 P2 generalist remediation — `scripts/check-vale-version.sh` + pre-commit hook + CLAUDE.md line; passes on the committed state, exits 1 on four mutated copies (tool-versions drift, checksum for another version, missing file, stray line).
+
+## Findings (recorded)
+
+| Finding | Source | Outcome | Reproduction | Issue |
+|---|---|---|---|---|
+| no blocking findings (0 critical, 0 warning) | diff review @ 1357ed1 (nolte-shared:cicd-pipeline-reviewer, security-briefed, read from worktree files) | — | — | — |
+| executable bit of the new script unverified by the reviewer | diff review @ 1357ed1 | dismissed | `git ls-files -s scripts/check-vale-version.sh` → mode 100755 | — |
+| pin the v2.4.0 tag commit with `# v2.4.0` instead of the #488 merge commit | diff review @ 1357ed1 | dismissed — operator chose the issue's digest at the single gate (alternative was offered) | — | — |
+| `terraform_fmt` / `terraform_validate` red locally | verification pass | dismissed — terraform 1.17.3 not installed via asdf on this machine; diff touches no `.tf`; CI on the PR is the proof | `task lint` | — |
+| `/.resume/` is not in `.gitignore` | verification pass | not fixed (unrelated to the issue), reported to the operator | `git check-ignore -q .resume/x; echo $?` → 1 | — |
