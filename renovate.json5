@@ -1,7 +1,7 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
-    "github>nolte/gh-plumbing//renovate-configs/common#v1.1.26",
+    "github>nolte/gh-plumbing//renovate-configs/common#v3.0.0",
   ],
   // One PR per concern instead of one per dependency. Renovate still splits
   // major from non-major updates inside a group (separateMajorMinor), so a
