@@ -10,7 +10,7 @@
 #   task tf:plan:portfolio-app
 #
 # A local terraform.tfvars is only needed when you want to override a
-# default value (e.g. expand consumer_repositories or flip Phase 2):
+# default value (e.g. expand consumer_repositories):
 
 # consumer_repositories = [
 #   "terraform-github-bootstrap",
@@ -19,4 +19,7 @@
 #   "cookiecutter-gh-project",
 # ]
 
-# enable_branch_bypass = true
+# Leave `enable_branch_bypass` unset. The module refuses `true` in user
+# mode at plan time. To let the App bypass a protected branch, set
+# `bypass_portfolio_app = true` on the repo's ruleset in
+# `terraform/repos/terraform.tfvars` instead.

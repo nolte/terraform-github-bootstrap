@@ -19,7 +19,9 @@ module "portfolio_app" {
 
   consumer_repositories = var.consumer_repositories
 
-  # Phase 0: variable + secret only. Flip to Phase 2 once every
-  # consumer repo has the App installed and the security review is done.
+  # Variable + secret only. Keep this `false`: the module refuses the
+  # branch-protection bypass in user mode at plan time. The App bypass
+  # lives on the rulesets in `terraform/repos` instead
+  # (`bypass_portfolio_app = true` on a repo).
   enable_branch_bypass = var.enable_branch_bypass
 }

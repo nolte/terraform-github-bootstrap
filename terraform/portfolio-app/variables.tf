@@ -32,7 +32,7 @@ variable "consumer_repositories" {
 }
 
 variable "enable_branch_bypass" {
-  description = "Phase 2 toggle. Flip to `true` only after the App lives in every consumer repository and a cross-repo security review is done."
+  description = "Passthrough to the module's branch-protection bypass. Keep `false`: the module refuses `true` in user mode at plan time, and this root module always runs in user mode. The App bypass lives on the rulesets in `terraform/repos` instead (`bypass_portfolio_app = true` on a repo)."
   type        = bool
   default     = false
 }
