@@ -8,5 +8,5 @@
 # Keep VALE_VERSION equal to the vale line of .tool-versions:
 # scripts/check-vale-version.sh (pre-commit, so `task lint` and CI) refuses a
 # mismatch. A bump changes both files and the checksum by hand.
-VALE_VERSION=3.15.2
+VALE_VERSION=3.33.1
 VALE_SHA256=fc72e64454d6bd7af91905d4faebbf411bae3eec17bb572f4101311212bc0d9e  vale_3.15.2_Linux_64-bit.tar.gz
