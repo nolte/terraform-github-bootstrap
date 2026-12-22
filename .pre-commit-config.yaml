@@ -36,3 +36,9 @@ repos:
         # can break unchanged docs, and split parallel runs raced on `vale sync`.
         pass_filenames: false
         files: ^(README\.md|docs/en/.*\.md|\.vale\.ini|\.github/styles/config/vocabularies/.*)$
+      - id: vale-version
+        name: vale pin (.tool-versions == .vale-version)
+        entry: scripts/check-vale-version.sh
+        language: script
+        pass_filenames: false
+        files: ^(\.tool-versions|\.vale-version|scripts/check-vale-version\.sh)$

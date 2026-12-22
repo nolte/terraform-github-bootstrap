@@ -42,6 +42,7 @@ All developer commands go through `Taskfile.yml`:
 ## Working conventions
 
 - Prose follows `spec/project/prose-style/`: `.vale.ini` syncs Microsoft, RedHat and a pinned `nolte/vale-style` release, applies the Microsoft style (RedHat's spelling rule fails to load on Vale 3.15.2) and the shared `technical` vocabulary. A term Vale rejects goes upstream to `nolte/vale-style`; the repo-local vocabulary at `.github/styles/config/vocabularies/terraform-github-bootstrap/accept.txt` only bridges a pending upstream PR, and `vocab-drift-audit` reports entries that can be dropped once the pin is bumped.
+- Vale is pinned twice and both pins move together: `.tool-versions` (local, asdf) and `.vale-version` (CI, read by `nolte/gh-plumbing/actions/setup-vale`, which installs the binary only after its release asset matches the committed `VALE_SHA256`). `scripts/check-vale-version.sh` runs as a pre-commit hook and fails when the versions differ or the checksum line names another version. A bump edits both files and replaces the checksum line by hand with the `Linux_64-bit` line of the release's `vale_<version>_checksums.txt`.
 - **Never** run `terraform apply` from CI on this repo. Apply is a deliberate, human-gated step performed locally by the account owner.
 - **Never** commit a real `terraform.tfvars` containing secrets. Use `*.example.tfvars` for fixtures.
 - **Never** edit repository inventory or rulesets through the GitHub UI once Terraform manages them — any UI change is drift that must be reconciled back into Terraform.
