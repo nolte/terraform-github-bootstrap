@@ -24,11 +24,11 @@ output "secret_name" {
 }
 
 output "branch_bypass_enabled" {
-  description = "Whether Phase 2 branch-protection bypass is active."
+  description = "Whether the module's branch-protection bypass is active. Always `false` here: the bypass is organisation mode only, and the App bypass lives on the rulesets in `terraform/repos`."
   value       = module.portfolio_app.branch_bypass_enabled
 }
 
 output "branch_bypass_pairs" {
-  description = "`repo::branch` pairs that received the bypass entry. Empty in Phase 0."
+  description = "`repo::branch` pairs that received the bypass entry. Always empty in user mode."
   value       = module.portfolio_app.branch_bypass_pairs
 }
