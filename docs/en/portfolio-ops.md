@@ -20,7 +20,7 @@ Terraform can only manage the **wiring** on the `gh-portfolio-ops` repo—the Ac
 | 8. Create the `PROJECT_NUMBER` Actions variable | `github_actions_variable` | **Terraform** |
 | 9. Create the `MERGE_QUEUE_TOKEN` Actions secret | `github_actions_secret` | **Terraform** |
 
-The `automerge` label on target repositories is **not** managed here—it's owned by `gh-plumbing`'s Probot `settings.yml`, and must never be duplicated into this module.
+The `automerge` label on target repositories **isn't** managed here—it's owned by `gh-plumbing`'s Probot `settings.yml`, and must never be duplicated into this module.
 
 ## The merge-queue PAT—exact permissions
 
