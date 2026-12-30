@@ -145,6 +145,14 @@ variable "repositories" {
     ])
     error_message = "pages.enabled = true is not possible on an archived repository (read-only)."
   }
+
+  validation {
+    condition = alltrue([
+      for name, repo in var.repositories :
+      contains(["read", "write"], repo.default_workflow_permissions)
+    ])
+    error_message = "default_workflow_permissions must be \"read\" or \"write\"."
+  }
 }
 
 variable "dockerhub_username" {
