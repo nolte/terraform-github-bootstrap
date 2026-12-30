@@ -55,6 +55,15 @@ variable "repositories" {
     # is unavailable and `true` would never converge.
     allow_auto_merge = optional(bool, true)
 
+    # Default GITHUB_TOKEN permissions (workflow-permissions.tf): read | write.
+    # Set "write" only while a workflow in the repo still relies on the default
+    # instead of declaring its own `permissions:`.
+    default_workflow_permissions = optional(string, "read")
+
+    # "Allow GitHub Actions to create and approve pull requests". Needed when a
+    # workflow opens pull requests with GITHUB_TOKEN.
+    actions_can_approve_pull_requests = optional(bool, false)
+
     # Provision DOCKERHUB_USERNAME (variable) + DOCKERHUB_TOKEN (secret) so CI
     # pulls from Docker Hub authenticated. Needs var.dockerhub_username/token.
     dockerhub_pull_credentials = optional(bool, false)

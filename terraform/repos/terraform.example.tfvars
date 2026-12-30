@@ -76,6 +76,13 @@ repositories = {
     }
   }
 
+  # Default GITHUB_TOKEN permissions — `read` unless a workflow in the repo still
+  # relies on the write default instead of declaring its own `permissions:`.
+  # some-legacy-repo = {
+  #   default_workflow_permissions      = "write"
+  #   actions_can_approve_pull_requests = true # a workflow opens PRs with GITHUB_TOKEN
+  # }
+
   # GitHub Pages — opt-in per repo via the `pages` feature toggle (pages.tf).
   # Omit the block or keep `enabled = false` and Terraform leaves Pages alone.
   # some-docs-repo = {
