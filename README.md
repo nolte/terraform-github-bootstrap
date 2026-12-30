@@ -16,6 +16,7 @@ It's a deliberate complement to [`nolte/gh-plumbing`](https://github.com/nolte/g
 |---|---|
 | Repository **inventory** (which repos exist, description, topics, visibility, `has_issues` / `has_wiki` / …) | **this repo** (Terraform `github_repository`) |
 | Per-repo **repository rulesets** (modern branch protection) | **this repo** (Terraform `github_repository_ruleset`) |
+| Secret scanning, push protection, and the default workflow token permissions | **this repo** (Terraform `github_repository`, `github_workflow_repository_permissions`) |
 | Per-repo settings, labels, merge strategy, classic branch protection | [`gh-plumbing`](https://github.com/nolte/gh-plumbing) (Probot Settings App via `_extends`) |
 | Reusable workflows, Boring-Cyborg / Stale / Release-Drafter commons, Renovate preset | [`gh-plumbing`](https://github.com/nolte/gh-plumbing) |
 

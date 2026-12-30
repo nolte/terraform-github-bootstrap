@@ -27,6 +27,20 @@ resource "github_repository" "managed" {
   # are read-only on GitHub, so the field is left unmanaged (null) for them.
   allow_auto_merge = each.value.archived ? null : each.value.allow_auto_merge
 
+  # Secret scanning and push protection. Public repositories only: private ones
+  # don't offer them on this plan, and the API reports no status there.
+  dynamic "security_and_analysis" {
+    for_each = each.value.visibility == "public" && !each.value.archived ? [1] : []
+    content {
+      secret_scanning {
+        status = "enabled"
+      }
+      secret_scanning_push_protection {
+        status = "enabled"
+      }
+    }
+  }
+
   # Per-repo settings (merge strategies, labels, branch lists, homepage URL,
   # topics) remain owned by Probot Settings via
   # `_extends: nolte/gh-plumbing:.github/commons-settings.yml` and each repo's
